@@ -1,0 +1,21 @@
+configuration:
+  HA_URL:
+    name: Home Assistant URL
+    description: "Internal Home Assistant address, usually http://homeassistant:8123. If that does not work, use the Home Assistant VM's LAN IP."
+  HA_TOKEN:
+    name: Home Assistant access token
+    description: "Long-lived access token belonging to a dedicated Home Assistant user without administrator rights."
+  DASHCAST_KEY:
+    name: Dashcast key
+    description: "Random shared key of at least 16 characters. Enter the same key on the TECHO5 device."
+  DASHCAST_PAGES:
+    name: Additional web pages
+    description: "Optional named web pages the TECHO5 device may show. Example: Status=https://status.example.com/board"
+  DASHCAST_WARM_FOR:
+    name: Keep dashboards ready
+    description: "How long Dashcast keeps a dashboard open after the screen turns off, for example 5m or 12h."
+  DASHCAST_WARM_COUNT:
+    name: Number of warm dashboards
+    description: "How many dashboard tabs to keep ready (1 to 16). Each uses about 150 to 250 MB RAM."
+network:
+  9555/tcp: "Encrypted connection port for TECHO5 devices. Keep it on your local network only."
