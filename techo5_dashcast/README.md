@@ -1,7 +1,7 @@
 # TECHO5 Dashcast
 
-Stream your Home Assistant dashboards to TECHO5 devices, including the Echo Show 8.
+Zeigt deine Home-Assistant-Dashboards auf TECHO5-Geräten an, unter anderem auf dem Echo Show 8.
 
-Unlike the device-rendered dashboard mode, **Streamed** mode shows the dashboard as Home Assistant renders it. Custom cards, themes, graphs and built-in pages are supported.
+Im Modus **Streamed** wird das Dashboard genau so dargestellt, wie Home Assistant es rendert. Custom Cards, Themes, Diagramme und integrierte Home-Assistant-Seiten werden unterstützt.
 
-This app runs the official Dashcast server inside Home Assistant OS. No separate Proxmox VM, NAS or Docker host is required.
+Die App betreibt den offiziellen Dashcast-Server direkt in Home Assistant OS. Eine zusätzliche Proxmox-VM, ein NAS oder ein separater Docker-Host ist nicht erforderlich.
