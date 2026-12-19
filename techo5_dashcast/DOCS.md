@@ -1,104 +1,104 @@
-# TECHO5 Dashcast – documentation
+# TECHO5 Dashcast – Dokumentation
 
-This app runs the official Dashcast server inside Home Assistant OS. It is intended for TECHO5 devices such as the Echo Show 8.
+Diese App betreibt den offiziellen Dashcast-Server direkt in Home Assistant OS. Sie ist für TECHO5-Geräte wie den Echo Show 8 gedacht.
 
-## 1. Create a dedicated Home Assistant user
+## 1. Eigenen Home-Assistant-Benutzer anlegen
 
-Dashcast opens your dashboard as the Home Assistant user represented by its token.
+Dashcast öffnet dein Dashboard mit den Rechten des Home-Assistant-Benutzers, zu dem der Zugriffstoken gehört.
 
-1. Open **Settings → People → Users**.
-2. Add a user named, for example, `dashcast`.
-3. Leave **Administrator** turned off.
-4. Sign in once as that user.
-5. Open that user's profile, then **Security → Long-lived access tokens**.
-6. Create a token and copy it. Home Assistant shows the token only once.
+1. Öffne **Einstellungen → Personen → Benutzer**.
+2. Lege beispielsweise den Benutzer `dashcast` an.
+3. Deaktiviere **Administrator**.
+4. Melde dich einmal mit diesem Benutzer an.
+5. Öffne das Benutzerprofil und gehe zu **Sicherheit → Langlebige Zugriffstoken**.
+6. Erstelle einen Token und kopiere ihn. Home Assistant zeigt ihn nur einmal an.
 
-Do not use an administrator token. Dashcast is designed to show dashboards, not to provide an administrative browser session.
+Verwende keinen Administrator-Token. Dashcast ist für die Anzeige von Dashboards vorgesehen, nicht für eine administrative Browsersitzung.
 
-## 2. Configure the app
+## 2. App konfigurieren
 
-Open **Settings → Apps → TECHO5 Dashcast → Configuration**.
+Öffne **Einstellungen → Apps → TECHO5 Dashcast → Konfiguration**.
 
-| Option | Value |
+| Option | Wert |
 |---|---|
-| Home Assistant URL | Usually `http://homeassistant:8123` from the app network |
-| Home Assistant token | The token created for the non-administrator user |
-| Dashcast key | A random secret of at least 16 characters |
-| Web pages | Optional; leave empty unless you want to expose named web pages |
-| Keep dashboard ready | Default `5m` |
-| Number of warm dashboards | Default `4`; use the number of screens you expect to keep ready |
+| Home-Assistant-Adresse | Normalerweise `http://homeassistant:8123` aus dem App-Netzwerk |
+| Home-Assistant-Token | Token des zuvor angelegten Benutzers ohne Administratorrechte |
+| Dashcast-Schlüssel | Zufälliges Geheimnis mit mindestens 16 Zeichen |
+| Zusätzliche Webseiten | Optional; leer lassen, wenn keine eigenen Webseiten angezeigt werden sollen |
+| Dashboard bereithalten | Standard: `5m` |
+| Anzahl vorbereiteter Dashboards | Standard: `4`; an die Zahl der Bildschirme anpassen |
 
-Generate a strong Dashcast key on a machine with OpenSSL:
+Erzeuge einen sicheren Dashcast-Schlüssel auf einem Rechner mit OpenSSL:
 
 ```sh
 openssl rand -base64 24
 ```
 
-Paste the generated value into **Dashcast key**. Use the same key on every TECHO5 device connecting to this server.
+Trage den erzeugten Wert bei **Dashcast-Schlüssel** ein. Auf jedem TECHO5-Gerät, das sich mit diesem Server verbindet, muss derselbe Schlüssel eingetragen werden.
 
-The default URL `http://homeassistant:8123` uses Home Assistant's internal hostname on the Supervisor network. If Dashcast cannot reach Home Assistant with that address in your setup, use the Home Assistant VM's LAN address instead, for example `http://192.168.1.10:8123`.
+Die Standardadresse `http://homeassistant:8123` verwendet den internen Home-Assistant-Hostnamen im Supervisor-Netzwerk. Falls Dashcast Home Assistant damit nicht erreicht, verwende stattdessen die LAN-IP deiner Home-Assistant-VM, beispielsweise `http://192.168.1.10:8123`.
 
-Save the configuration, then start or restart the app.
+Speichere die Einstellungen und starte die App beziehungsweise starte sie neu.
 
-## 3. Connect the Echo Show 8
+## 3. Echo Show 8 verbinden
 
-The Echo Show and the Home Assistant app must be able to reach each other on your LAN.
+Der Echo Show und die Home-Assistant-App müssen sich gegenseitig im Heimnetz erreichen können.
 
-1. Find the IP address of the Home Assistant VM.
-2. Open the TECHO5 device setup page.
-3. Open the **Screen** tab.
-4. Under **Dashboard server**, enter the Home Assistant VM's LAN address and port, for example `192.168.1.10:9555`.
-5. Enter the same Dashcast key you configured in the app.
-6. Save. The setup page should report whether the connection succeeded.
+1. Ermittle die LAN-IP deiner Home-Assistant-VM.
+2. Öffne die TECHO5-Einrichtungsseite des Echo Show.
+3. Öffne den Reiter **Screen**.
+4. Trage unter **Dashboard server** die LAN-Adresse der Home-Assistant-VM mit Port ein, beispielsweise `192.168.1.10:9555`.
+5. Trage denselben Dashcast-Schlüssel ein, den du in der App konfiguriert hast.
+6. Speichere. Die Einrichtungsseite sollte anzeigen, ob die Verbindung erfolgreich war.
 
-The address entered on the device is the Home Assistant VM's LAN IP, not the internal hostname `homeassistant`.
+Auf dem Echo Show wird die LAN-IP der Home-Assistant-VM verwendet – nicht der interne Hostname `homeassistant`.
 
-## 4. Select a dashboard
+## 4. Dashboard auswählen
 
 In Home Assistant:
 
-1. Open **Settings → Devices & services → Devices**.
-2. Select your TECHO5 Echo Show 8 device.
-3. In its **Configuration** section, set **Dashboard** to **Streamed**.
-4. Choose the dashboard under **Dashboard to show**.
-5. Optionally enable **Dashboard when idle** to show it instead of the clock.
+1. Öffne **Einstellungen → Geräte & Dienste → Geräte**.
+2. Wähle dein TECHO5-Echo-Show-8-Gerät aus.
+3. Stelle im Bereich **Konfiguration** den Punkt **Dashboard** auf **Streamed**.
+4. Wähle unter **Dashboard to show** das gewünschte Dashboard aus.
+5. Aktiviere optional **Dashboard when idle**, damit das Dashboard anstelle der Uhr angezeigt wird.
 
-On an Echo Show, swipe in from the left edge of the clock to open the dashboard.
+Auf einem Echo Show öffnest du das Dashboard, indem du vom linken Rand der Uhranzeige nach innen wischst.
 
-## 5. Network and security
+## 5. Netzwerk und Sicherheit
 
-- Keep TCP port **9555** accessible only on your trusted home network.
-- Do not create a router port-forward for TCP 9555.
-- Use a dedicated, non-administrator Home Assistant account.
-- Treat the Home Assistant token and Dashcast key as secrets.
-- Anyone on a network that can reach the server and knows the key can view and interact with the dashboards.
+- Halte TCP-Port **9555** ausschließlich in deinem vertrauenswürdigen Heimnetz erreichbar.
+- Richte keine Portfreigabe für TCP 9555 am Router ein.
+- Verwende einen eigenen Home-Assistant-Benutzer ohne Administratorrechte.
+- Behandle den Home-Assistant-Token und den Dashcast-Schlüssel wie Passwörter.
+- Jeder im Netzwerk, der den Server erreichen und den Schlüssel kennt, kann die Dashboards sehen und bedienen.
 
-The connection between the TECHO5 device and Dashcast is encrypted using the shared key.
+Die Verbindung zwischen TECHO5-Gerät und Dashcast wird mit dem gemeinsamen Schlüssel verschlüsselt.
 
-## 6. Troubleshooting
+## 6. Fehlerbehebung
 
-### The app does not start
+### Die App startet nicht
 
-Open the app's **Log** tab. Dashcast exits if `HA_URL`, `HA_TOKEN` or `DASHCAST_KEY` is missing, or if the key is shorter than 16 characters.
+Öffne den Reiter **Protokoll** der App. Dashcast beendet sich, wenn `HA_URL`, `HA_TOKEN` oder `DASHCAST_KEY` fehlt oder der Schlüssel kürzer als 16 Zeichen ist.
 
-### The Echo Show cannot connect
+### Der Echo Show kann sich nicht verbinden
 
-- Check that the app is running.
-- Check that TCP port 9555 is enabled and reachable on the Home Assistant VM.
-- Enter the Home Assistant VM's LAN IP and `:9555` on the TECHO5 setup page.
-- Check that the key on the device exactly matches the app configuration.
+- Prüfe, ob die App läuft.
+- Prüfe, ob TCP-Port 9555 aktiviert und über die LAN-IP der Home-Assistant-VM erreichbar ist.
+- Trage auf der TECHO5-Einrichtungsseite die LAN-IP der Home-Assistant-VM mit `:9555` ein.
+- Prüfe, ob der Schlüssel auf dem Gerät exakt mit dem Schlüssel in der App übereinstimmt.
 
-### Dashcast cannot sign in to Home Assistant
+### Dashcast kann sich nicht bei Home Assistant anmelden
 
-Check `HA_URL` first. The default `http://homeassistant:8123` is the internal Supervisor-network address. If it does not resolve in your installation, use the Home Assistant VM's LAN address.
+Prüfe zuerst `HA_URL`. Die Standardadresse `http://homeassistant:8123` ist der interne Supervisor-Netzwerkname. Falls er in deiner Installation nicht aufgelöst wird, verwende die LAN-IP deiner Home-Assistant-VM.
 
-Also check that the token is complete and belongs to the dedicated user.
+Prüfe außerdem, ob der Token vollständig ist und zum eigens angelegten Benutzer gehört.
 
-### Text-field keyboard does not appear
+### Die Bildschirmtastatur für Textfelder erscheint nicht
 
-The TECHO5 device firmware must be new enough to support Dashcast keyboard forwarding. Update TECHO5 to a current release.
+Die TECHO5-Firmware muss die Weiterleitung der Dashcast-Tastatur unterstützen. Aktualisiere TECHO5 auf eine aktuelle Version.
 
-## Upstream project
+## Upstream-Projekt
 
-- [TECHO5 Dashcast source and usage](https://github.com/HuskerMinion/techo5/tree/main/dashcast)
-- [TECHO5 dashboard documentation](https://github.com/HuskerMinion/techo5/blob/main/docs/dashboards.md)
+- [TECHO5-Dashcast-Quellcode und Verwendung](https://github.com/HuskerMinion/techo5/tree/main/dashcast)
+- [TECHO5-Dokumentation zu Dashboards](https://github.com/HuskerMinion/techo5/blob/main/docs/dashboards.md)
