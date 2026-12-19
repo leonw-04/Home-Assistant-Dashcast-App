@@ -1,37 +1,37 @@
-# TECHO5 Dashcast – Home Assistant App repository
+# TECHO5 Dashcast – Home-Assistant-App-Repository
 
-A Home Assistant OS app that runs the official [TECHO5 Dashcast server](https://github.com/HuskerMinion/techo5/tree/main/dashcast).
+Dieses Repository stellt den offiziellen [TECHO5-Dashcast-Server](https://github.com/HuskerMinion/techo5/tree/main/dashcast) als Home-Assistant-OS-App bereit.
 
-It lets TECHO5 devices such as the Echo Show 8 display Home Assistant dashboards in **Streamed** mode, including custom cards, themes and built-in Home Assistant pages.
+Damit können TECHO5-Geräte wie der Echo Show 8 Home-Assistant-Dashboards im Modus **Streamed** anzeigen – einschließlich Custom Cards, Themes und integrierter Home-Assistant-Seiten.
 
-## Install
+## Installation
 
-1. In Home Assistant, open **Settings → Apps → App store**.
-2. Open the menu in the top-right corner and choose **Repositories**.
-3. Add this repository:
+1. In Home Assistant **Einstellungen → Apps → App Store** öffnen.
+2. Oben rechts das Menü und **Repositories** auswählen.
+3. Dieses Repository hinzufügen:
 
    `https://github.com/leonw-04/Home-Assistant-Dashcast-App`
 
-4. Find **TECHO5 Dashcast** in the app store and install it.
-5. Configure the Home Assistant URL, a non-administrator user's long-lived access token, and a random Dashcast key.
-6. Start the app.
+4. Im App Store **TECHO5 Dashcast** suchen und installieren.
+5. Die Home-Assistant-Adresse, einen langlebigen Zugriffstoken eines Nicht-Administrator-Benutzers und einen zufälligen Dashcast-Schlüssel eintragen.
+6. Die App starten.
 
-See [the app documentation](techo5_dashcast/DOCS.md) for the complete setup and Echo Show instructions.
+Die vollständige Anleitung steht in der [App-Dokumentation](techo5_dashcast/DOCS.md).
 
-## Design
+## Technischer Aufbau
 
-- Uses the upstream `ghcr.io/huskerminion/techo5-dashcast` image as its base.
-- Does not fork or modify Dashcast itself.
-- Uses Home Assistant app options to pass configuration to Dashcast.
-- Includes a small Chrome launcher wrapper to avoid relying on a larger Docker `/dev/shm` allocation, which the Supervisor app configuration does not expose.
+- Verwendet das originale Upstream-Image `ghcr.io/huskerminion/techo5-dashcast` als Basis.
+- Enthält keinen Fork des Dashcast-Programms.
+- Übergibt die Konfiguration über die Home-Assistant-App-Optionen an Dashcast.
+- Enthält einen kleinen Chrome-Launcher, damit Chromium nicht auf eine größere Docker-`/dev/shm`-Zuweisung angewiesen ist. Diese Einstellung wird vom Supervisor nicht direkt angeboten.
 
-## Supported architectures
+## Unterstützte Architekturen
 
-- `amd64` (typical Proxmox x86-64 Home Assistant VM)
+- `amd64` (typische x86-64-Home-Assistant-VM unter Proxmox)
 - `aarch64`
 
 ## Upstream
 
-Dashcast is developed by [HuskerMinion](https://github.com/HuskerMinion/techo5). This repository only packages it for Home Assistant OS.
+Dashcast wird von [HuskerMinion](https://github.com/HuskerMinion/techo5) entwickelt. Dieses Repository verpackt den Server lediglich für Home Assistant OS.
 
-Dashcast's security guidance applies: use a dedicated Home Assistant user without administrator rights, keep TCP port 9555 on your local network, and never forward it from your router.
+Die Sicherheitshinweise des Upstream-Projekts gelten weiterhin: einen eigenen Home-Assistant-Benutzer ohne Administratorrechte verwenden, TCP-Port 9555 nur im Heimnetz freigeben und keinesfalls am Router ins Internet weiterleiten.
