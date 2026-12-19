@@ -1,0 +1,38 @@
+name: "TECHO5 Dashcast"
+version: "0.1.0"
+slug: "techo5_dashcast"
+description: "Stream complete Home Assistant dashboards to TECHO5 screens"
+url: "https://github.com/leonw-04/Home-Assistant-Dashcast-App"
+arch:
+  - amd64
+  - aarch64
+
+startup: services
+boot: auto
+stage: experimental
+init: true
+legacy: true
+backup: cold
+
+ports:
+  9555/tcp: 9555
+ports_description:
+  9555/tcp: "Encrypted Dashcast connection for TECHO5 devices"
+
+watchdog: "tcp://[HOST]:9555"
+
+options:
+  HA_URL: "http://homeassistant:8123"
+  HA_TOKEN: ""
+  DASHCAST_KEY: ""
+  DASHCAST_PAGES: ""
+  DASHCAST_WARM_FOR: "5m"
+  DASHCAST_WARM_COUNT: 4
+
+schema:
+  HA_URL: url
+  HA_TOKEN: password
+  DASHCAST_KEY: password
+  DASHCAST_PAGES: str
+  DASHCAST_WARM_FOR: str
+  DASHCAST_WARM_COUNT: int(1,16)
